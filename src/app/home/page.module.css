@@ -241,9 +241,20 @@
   z-index: 1; 
 }
 
+.grammarCircle::before {
+  display: none;
+}
+
 .circle img {
   position: relative;
   z-index: 2;
+}
+
+.grammarCircle img {
+  width: 280px;
+  height: auto;
+  object-fit: contain;
+  clip-path: ellipse(47% 41% at 50% 50%);
 }
 
 .greenText {
@@ -326,6 +337,7 @@
     width: 220px; 
     height: 220px;
   }
+
 
   .circle img {
     max-width: 200px; 

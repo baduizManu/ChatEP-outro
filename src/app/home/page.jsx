@@ -179,6 +179,29 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <section className={styles.section}>
+        <div className={styles.textLeft}>
+          <h2>
+            Aprimore sua <br />
+            <span className={styles.greenText}>English Grammar</span>
+          </h2>
+          <p>
+            Pratique as principais regras gramaticais do inglês e desenvolva mais
+            segurança na construção de frases.
+          </p>
+          <button className={styles.practiceBtn}>
+            Praticar <span>→</span>
+          </button>
+        </div>
+
+        <div className={`${styles.imageRight} ${styles.circle} ${styles.grammarCircle}`}>
+          <img
+            src="/images/Grammar_image.jpg"
+            alt="Imagem English Grammar"
+            style={{ width: "60%" }}
+          />
+        </div>
+      </section>
 
       {/* FOOTER */}
       <footer className={styles.footer}>
