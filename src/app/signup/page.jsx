@@ -49,56 +49,77 @@ export default function SignupPage() {
   return (
     <div className={styles.container}>
       <div className={styles.left}>
-        <h1 className={styles.logo}>ChatEP</h1>
+        <div className={styles.logo}>
+          <img src="/images/chatep-logo-light.png" alt="ChatEP" />
+        </div>
+
         <h2 className={styles.title}>
-          HELLO, <br /> WELCOME!
+          COMECE SUA <br /> JORNADA!
         </h2>
+
         <p className={styles.subtitle}>
-          Faça seu cadastro para ficar por dentro de todas as atualizações e
-          novos recursos
+          Crie sua conta e comece a praticar inglês de forma interativa com o
+          ChatEP.
         </p>
+        <div className={styles.heroImage}>
+          <img
+            src="/images/signup_hero.png"
+            alt="Ilustração de início da jornada no ChatEP"
+          />
+        </div>
       </div>
 
       <div className={styles.right}>
         <div className={styles.mobileHeader}>
-          <h1 className={styles.logo}>ChatEP</h1>
+          <div className={styles.logo}>
+            <img src="/images/chatep-logo.png" alt="ChatEP" />
+          </div>
         </div>
 
-        <form className={styles.form} onSubmit={handleSignup}>
-          <label className={styles.font}>EMAIL</label>
-          <input
-            type="email"
-            placeholder="Ex: name@gmail.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+        <div className={styles.signupContent}>
+          <div className={styles.signupIntro}>
+            <span className={styles.introAccent}></span>
+            <h2>Crie sua conta</h2>
+            <p>Comece sua jornada no inglês com o ChatEP.</p>
+          </div>
 
-          <label className={styles.font}>SENHA</label>
-          <input
-            type="password"
-            placeholder="**********************"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <form className={styles.form} onSubmit={handleSignup}>
+            <label className={styles.font}>EMAIL</label>
+            <input
+              type="email"
+              placeholder="Ex: name@gmail.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
 
-          {error && <p className={styles.error}>{error}</p>}
+            <label className={styles.font}>SENHA</label>
+            <input
+              type="password"
+              placeholder="**********************"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
 
-          <button type="submit" className={styles.loginBtn} disabled={loading}>
-            {loading ? "CRIANDO..." : "SIGNUP"}
-          </button>
+            {error && <p className={styles.error}>{error}</p>}
 
-          <Link href="/home">
-            <button type="button" className={styles.voltar}>
-              voltar para a tela inicial
+            <button type="submit" className={styles.loginBtn} disabled={loading}>
+              {loading ? "CRIANDO..." : "CRIAR CONTA"}
             </button>
-          </Link>
-        </form>
 
-        <div className={styles.divider}>OU</div>
-        <LoginBtn />
+            <Link href="/home">
+              <button type="button" className={styles.voltar}>
+                Voltar para a tela inicial
+              </button>
+            </Link>
+          </form>
+
+          <div className={styles.divider}>OU</div>
+
+          <LoginBtn />
+        </div>
       </div>
     </div>
   );
-}
+  }
