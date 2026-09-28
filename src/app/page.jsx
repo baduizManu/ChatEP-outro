@@ -25,7 +25,7 @@ export default function Home() {
 
         <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}>
           <a href="/em-progresso">Produtos</a>
-          <a href="/em-progresso">Tutorial</a>
+          <a href="/tutorial">Tutorial</a>
           <a href="/em-progresso">Sobre</a>
         </nav>
 
