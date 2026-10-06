@@ -127,20 +127,26 @@ export default function SpeakingTutor() {
 
   return (
     <div className={styles.container}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-        <h1 className={styles.title} style={{ margin: 0 }}>Talk with the Tutor</h1>
-        
-        <button 
-          onClick={() => setShowMakerPanel(!showMakerPanel)} 
-          className={styles.button}
-          style={{ padding: "0.5rem 1rem", fontSize: "0.9rem", backgroundColor: "#4b5563" }}
+      <div className={styles.chatHeader}>
+        <div className={styles.headerText}>
+          <h2 className={styles.title}>Conversar com tutor</h2>
+          <p className={styles.headerDescription}>
+            Troque mensagens em inglês e pratique uma conversa no seu ritmo.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowMakerPanel(!showMakerPanel)}
+          className={styles.makerButton}
+          aria-expanded={showMakerPanel}
+          aria-controls="tutor-maker-panel"
         >
           {showMakerPanel ? "Ocultar Ajustes" : "Modo Maker"}
         </button>
       </div>
 
       {showMakerPanel && (
-        <div style={{
+        <div id="tutor-maker-panel" style={{
           backgroundColor: "#f3f4f6",
           padding: "1rem",
           borderRadius: "10px",
@@ -191,7 +197,31 @@ export default function SpeakingTutor() {
         </div>
       )}
 
-      <div className={styles.chatBox}>
+      <div className={styles.chatBox} role="region" aria-label="Conversa com o tutor">
+        {messages.length === 0 && (
+          <div className={styles.emptyState}>
+            <span className={styles.emptyIcon} aria-hidden="true">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
+                <path d="M8 10h8M8 14h5" />
+              </svg>
+            </span>
+            <h3 className={styles.emptyTitle}>Vamos conversar em inglês?</h3>
+            <p className={styles.emptyDescription}>
+              Conte como foi seu dia ou fale sobre algo que você gosta.
+            </p>
+          </div>
+        )}
+
         {messages.map((msg, index) => (
           <div
             key={index}
@@ -199,13 +229,20 @@ export default function SpeakingTutor() {
               msg.role === "user" ? styles.user : styles.tutor
             }`}
           >
+            <span className={styles.messageRole}>
+              {msg.role === "user" ? "Você" : "Tutor"}
+            </span>
             {msg.content}
           </div>
         ))}
 
         {/* Exibido estritamente no intervalo entre a requisição e a chegada do 1º token */}
         {isLoading && (
-          <div className={`${styles.message} ${styles.tutor} ${styles.typingIndicator}`}>
+          <div
+            className={`${styles.message} ${styles.tutor} ${styles.typingIndicator}`}
+            role="status"
+            aria-label="O tutor está respondendo"
+          >
             <span></span>
             <span></span>
             <span></span>
@@ -215,18 +252,37 @@ export default function SpeakingTutor() {
 
       <div className={styles.inputContainer}>
         <input
+          id="tutor-message"
           type="text"
+          aria-label="Mensagem para o tutor"
+          aria-describedby="tutor-composer-hint"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Type your message..."
+          placeholder="Escreva uma mensagem em inglês..."
           className={styles.input}
           disabled={isLoading}
         />
-        <button onClick={sendMessage} className={styles.button} disabled={isLoading}>
-          Send
+        <button type="button" onClick={sendMessage} className={styles.button} disabled={isLoading}>
+          <span>Enviar</span>
+          <svg
+            className={styles.sendIcon}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m22 2-7 20-4-9-9-4 20-7Z" />
+            <path d="M22 2 11 13" />
+          </svg>
         </button>
       </div>
+      <p id="tutor-composer-hint" className={styles.composerHint}>
+        Pressione Enter para enviar.
+      </p>
     </div>
   );
 }

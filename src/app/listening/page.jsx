@@ -145,105 +145,139 @@ export default function ListeningPage() {
 
   return (
     <div className={styles.listeningContainer}>
-      <h1 className={styles.title}>Exercício de Listening</h1>
+      <header className={styles.siteHeader}>
+        <div className={styles.headerInner}>
+          <img
+            src="/images/chatep-logo-light.png"
+            alt="ChatEP"
+            className={styles.logo}
+          />
+          <button
+            type="button"
+            className={styles.backButton}
+            onClick={() => router.push("/home")}
+          >
+            Voltar ao início
+          </button>
+        </div>
+      </header>
 
-      {/* VÍDEO */}
-      <div className={styles.videoWrapper}>
-        <iframe
-          src={videoUrl}
-          title="Listening Exercise"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
+      <div className={styles.intro}>
+        <span className={styles.eyebrow}>COMPREENSÃO AUDITIVA</span>
+        <h1 className={styles.title}>Exercício de Listening</h1>
+        <p className={styles.introDescription}>
+          Ouça o trecho do vídeo e escreva o que você ouviu.
+        </p>
       </div>
 
-      {start && end && (
-        <div className={styles.timeHint}>
-          🎯 O exercício está entre <strong>{start}s</strong> e{" "}
-          <strong>{end}s</strong> do vídeo
+      <section className={styles.exerciseLayout} aria-label="Exercício de Listening">
+        <div className={styles.playerColumn}>
+          {/* VÍDEO */}
+          <div className={styles.videoWrapper}>
+            <iframe
+              src={videoUrl}
+              title="Listening Exercise"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+
+          {start && end && (
+            <div className={styles.timeHint}>
+              🎯 O exercício está entre <strong>{start}s</strong> e{" "}
+              <strong>{end}s</strong> do vídeo
+            </div>
+          )}
         </div>
-      )}
+        <div className={styles.responseColumn}>
+          {/* FORM */}
+          {!submitted && (
+            <form onSubmit={handleSubmit} className={styles.form}>
+              <label htmlFor="listening-answer" className={styles.answerLabel}>
+                Sua resposta
+              </label>
+              <input
+                id="listening-answer"
+                type="text"
+                className={styles.input}
+                value={answer}
+                onChange={(e) => setAnswer(e.target.value)}
+                placeholder="Digite o que você ouviu..."
+                disabled={submitted}
+              />
 
-      {/* FORM */}
-      {!submitted && (
-        <form onSubmit={handleSubmit} className={styles.form}>
-          <input
-            type="text"
-            className={styles.input}
-            value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
-            placeholder="Digite o que você ouviu..."
-            disabled={submitted}
-          />
-
-          <div className={styles.buttons}>
-            <button
-              type="submit"
-              className={styles.sendButton}
-              disabled={answer.trim() === "" || submitted}
-            >
-              {submitted ? "ENVIADO" : "ENVIAR"}
-            </button>
-          </div>
-        </form>
-      )}
-
-      {/* FEEDBACK */}
-      {submitted && (
-        <div className={styles.feedbackBox}>
-          <h3>
-            🎯 Acerto: <strong>{score}%</strong>
-          </h3>
-
-          {/* RESPOSTA DO USUÁRIO */}
-          <div className={styles.card}>
-            <p className={styles.label}>Você escreveu:</p>
-            <p className={styles.userAnswer}>{answer}</p>
-          </div>
-
-          {/* RESPOSTA CORRETA + DIFF */}
-          <div className={styles.card}>
-            <p className={styles.label}>Resposta correta:</p>
-
-            <p className={styles.diff}>
-              {diff.map((item, index) => (
-                <span
-                  key={index}
-                  className={
-                    item.status === "correct"
-                      ? styles.correct
-                      : item.status === "missing"
-                        ? styles.missing
-                        : styles.wrong
-                  }
+              <div className={styles.buttons}>
+                <button
+                  type="submit"
+                  className={styles.sendButton}
+                  disabled={answer.trim() === "" || submitted}
                 >
-                  {item.word}{" "}
-                </span>
-              ))}
-            </p>
-          </div>
+                  {submitted ? "ENVIADO" : "ENVIAR"}
+                </button>
+              </div>
+            </form>
+          )}
 
-          {/* AÇÕES */}
-          <div className={styles.actions}>
-            <button onClick={handleRetry} className={styles.secondaryButton}>
-              Tentar novamente
-            </button>
-            <button
-              onClick={handleNextExercise}
-              className={styles.primaryButton}
-            >
-              Próximo exercício
-            </button>
-          </div>
+          {/* FEEDBACK */}
+          {submitted && (
+            <div className={styles.feedbackBox}>
+              <div className={styles.feedbackHeader}>
+                <h2 className={styles.feedbackTitle}>Seu resultado</h2>
+                <div className={styles.scoreBadge}>
+                  <strong>{score}%</strong>
+                  <span>de acerto</span>
+                </div>
+              </div>
+
+              {/* RESPOSTA DO USUÁRIO */}
+              <div className={styles.card}>
+                <p className={styles.label}>Você escreveu:</p>
+                <p className={styles.userAnswer}>{answer}</p>
+              </div>
+
+              {/* RESPOSTA CORRETA + DIFF */}
+              <div className={styles.card}>
+                <p className={styles.label}>Resposta correta:</p>
+
+                <p className={styles.diff}>
+                  {diff.map((item, index) => (
+                    <span
+                      key={index}
+                      className={
+                        item.status === "correct"
+                          ? styles.correct
+                          : item.status === "missing"
+                            ? styles.missing
+                            : styles.wrong
+                      }
+                    >
+                      {item.word}{" "}
+                    </span>
+                  ))}
+                </p>
+                <div className={styles.diffLegend} aria-label="Legenda da correção">
+                  <span className={styles.correct}>Correta</span>
+                  <span className={styles.wrong}>Incorreta</span>
+                  <span className={styles.missing}>Faltante</span>
+                </div>
+              </div>
+
+              {/* AÇÕES */}
+              <div className={styles.actions}>
+                <button onClick={handleRetry} className={styles.secondaryButton}>
+                  Tentar novamente
+                </button>
+                <button
+                  onClick={handleNextExercise}
+                  className={styles.primaryButton}
+                >
+                  Próximo exercício
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      )}
-      {/* Botão Voltar Genérico */}
-      <button
-        className={styles.backButton}
-        onClick={() => router.push("/home")}
-      >
-        ← Voltar para a home
-      </button>
+      </section>
     </div>
   );
 }

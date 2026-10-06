@@ -131,23 +131,70 @@ export default function SpeakingPage() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.textBox}>
-        <p><strong>Prompt:</strong> {prompt}</p>
-      </div>
+      <section className={styles.exerciseCard} aria-label="Gravação do exercício">
+        <div className={styles.textBox}>
+          <p className={styles.mobilePrompt}><strong>Prompt:</strong> {prompt}</p>
+          <p className={styles.desktopPromptLabel}>Leia em voz alta</p>
+          <p className={styles.desktopPrompt}>{prompt}</p>
+        </div>
       
       {similarity === null && !recording && !loadingResponse && (
-        <button className={styles.micButton} onClick={startRecording}>
-          <span className={styles.micIcon}>🎙️</span>
-        </button>
+        <div className={styles.recordingControls}>
+          <p className={styles.recordingHint}>
+            Clique em gravar e leia a frase em voz alta.
+          </p>
+          <button
+            type="button"
+            className={styles.micButton}
+            onClick={startRecording}
+            aria-label="Gravar minha voz"
+          >
+            <span className={styles.micIcon} aria-hidden="true">🎙️</span>
+            <svg
+              className={styles.desktopMicIcon}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" />
+            </svg>
+            <span className={styles.desktopButtonText}>Gravar minha voz</span>
+          </button>
+        </div>
       )}
 
       {recording && (
-        <button className={`${styles.micButton} ${styles.recording}`} onClick={stopRecording}>
-          <span className={styles.micIcon}>🛑</span>
-        </button>
+        <div className={styles.recordingControls}>
+          <p className={styles.recordingHint}>
+            Gravação em andamento. Finalize quando terminar de falar.
+          </p>
+          <button
+            type="button"
+            className={`${styles.micButton} ${styles.recording}`}
+            onClick={stopRecording}
+            aria-label="Finalizar gravação"
+          >
+            <span className={styles.micIcon} aria-hidden="true">🛑</span>
+            <svg
+              className={styles.desktopMicIcon}
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+            <span className={styles.desktopButtonText}>Finalizar gravação</span>
+          </button>
+        </div>
       )}
 
       {loadingResponse && <p style={{ color: "#1e3a8a", fontWeight: "600" }}>Avaliando sua pronúncia...</p>}
+      </section>
 
       {similarity !== null && (
         <div className={styles.resultBox} style={{ color: "#ffffff" }}>

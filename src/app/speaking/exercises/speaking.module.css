@@ -155,3 +155,176 @@
     transform: translateY(0);
   }
 }
+
+
+/* Card de gravação desktop */
+
+.exerciseCard,
+.recordingControls {
+  display: contents;
+}
+
+.desktopPromptLabel,
+.desktopPrompt,
+.recordingHint,
+.desktopMicIcon,
+.desktopButtonText {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 700px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 24px;
+    justify-content: flex-start;
+    gap: 24px;
+    border: 1px solid #e1e6ee;
+    border-radius: 20px;
+    background: #fff;
+    color: #19284b;
+    box-shadow: 0 4px 14px rgba(30, 27, 101, 0.04);
+  }
+
+  .textBox {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px 24px;
+    border: 1px solid #d6d5ee;
+    border-radius: 12px;
+    background: #f1f1fb;
+    color: #1e1b65;
+    text-align: left;
+    box-shadow: none;
+    overflow-wrap: anywhere;
+  }
+
+  .mobilePrompt {
+    display: none;
+  }
+
+  .textBox::before {
+    content: "Leia em voz alta";
+    display: block;
+    margin-bottom: 10px;
+    color: #59657a;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .textBox > p {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+
+  .textBox > p > strong {
+    display: none;
+  }
+
+  .micIcon {
+    display: block;
+    flex-shrink: 0;
+    width: 22px;
+    font-size: 1.375rem;
+    line-height: 1;
+  }
+
+  .desktopPrompt {
+    display: block;
+    margin: 0;
+    color: #1e1b65;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+
+  .recordingControls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .recordingHint {
+    display: block;
+    max-width: 420px;
+    margin: 0;
+    color: #59657a;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .micButton {
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    min-width: 200px;
+    min-height: 48px;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: #c8102e;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    box-shadow: 0 3px 10px rgba(200, 16, 46, 0.15);
+    transition: background 180ms ease;
+  }
+
+  .micButton:hover {
+    transform: none;
+    background: #a80d27;
+  }
+
+  .micButton:focus-visible {
+    outline: 3px solid #1e1b65;
+    outline-offset: 4px;
+  }
+
+  .micButton::after {
+    content: "Gravar minha voz";
+  }
+
+  .micButton.recording::after {
+    content: "Finalizar gravação";
+  }
+
+  .recording {
+    background: #a80d27;
+    animation: recordingPulse 1.5s ease-in-out infinite;
+  }
+
+  .resultBox {
+    box-sizing: border-box;
+    margin-top: 0;
+  }
+
+  .audioPlayer {
+    margin-top: 0;
+  }
+
+  .audioPlayer audio {
+    width: 100%;
+  }
+}
+
+@keyframes recordingPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(200, 16, 46, 0.05);
+  }
+}
