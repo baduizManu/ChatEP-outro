@@ -34,7 +34,7 @@ export default function Home() {
         {/* NAV */}
         <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}>
           <a href="/em-progresso">Produtos</a>
-          <a href="/em-progresso">Tutorial</a>
+          <a href="/tutorial">Tutorial</a>
           <a href="/sobre">Sobre</a>
         </nav>
 
@@ -223,28 +223,9 @@ export default function Home() {
             </p>
           </div>
 
-          <div className={styles.footerColumn}>
-            <h3>Navegação</h3>
-            <Link href="/home">Home</Link>
-            <a href="#sobre">Sobre</a>
-            <a href="#produtos">Produtos</a>
-          </div>
-
-          <div className={styles.footerColumn}>
-            <h3>Contato</h3>
-            <span>codebyromulo@gmail.com</span>
-            <span>+55 94 99207-6332</span>
-          </div>
-
-          <div className={styles.footerColumn}>
-            <h3>Redes</h3>
-            <span>GitHub</span>
-            <span>LinkedIn</span>
-          </div>
-        </div>
-
-        <div className={styles.footerBottom}>
-          <p>© 2025 ChatEP. Todos os direitos reservados.</p>
+          <p className={styles.footerCopy}>
+            © 2025-2026 ChatEP. Todos os direitos reservados.
+          </p>
         </div>
       </footer>
       </div>
