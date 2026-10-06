@@ -53,25 +53,46 @@ export default function LoginPage() {
   }
 
   return (
-    <div className={styles.container}>
-      <div className={styles.left}>
-        <h1 className={styles.logo}>ChatEP</h1>
-        <h2 className={styles.title}>
-          HELLO, <br /> WELCOME!
-        </h2>
-        <p className={styles.subtitle}>
-          Entre na sua conta para ficar por dentro de todas as atualizações e
-          novos recursos
-        </p>
+  <div className={styles.container}>
+    <div className={styles.left}>
+      <div className={styles.logo}>
+        <img src="/images/chatep-logo-light.png" alt="ChatEP" />
       </div>
 
-      <div className={styles.right}>
-        <div className={styles.mobileHeader}>
-          <h1 className={styles.logo}>ChatEP</h1>
+      <h2 className={styles.title}>
+        HELLO, <br /> WELCOME!
+      </h2>
+
+      <p className={styles.subtitle}>
+        Entre na sua conta para ficar por dentro de todas as atualizações e
+        novos recursos
+      </p>
+
+      <div className={styles.heroImage}>
+        <img
+          src="/images/login_hero.png"
+          alt="Ilustração de aprendizado de inglês"
+        />
+      </div>
+    </div>
+
+    <div className={styles.right}>
+      <div className={styles.mobileHeader}>
+        <div className={styles.logo}>
+          <img src="/images/chatep-logo.png" alt="ChatEP" />
+        </div>
+      </div>
+
+      <div className={styles.loginContent}>
+        <div className={styles.loginIntro}>
+          <span className={styles.introAccent}></span>
+          <h2>Bem-vindo de volta</h2>
+          <p>Continue sua jornada no inglês com o ChatEP.</p>
         </div>
 
         <form className={styles.form} onSubmit={handleLogin}>
           <label className={styles.font}>EMAIL</label>
+
           <input
             type="email"
             placeholder="Ex: name@gmail.com"
@@ -121,7 +142,11 @@ export default function LoginPage() {
 
           {error && <p style={{ color: "red" }}>{error}</p>}
 
-          <button type="submit" className={styles.loginBtn} disabled={loading}>
+          <button
+            type="submit"
+            className={styles.loginBtn}
+            disabled={loading}
+          >
             {loading ? "ENTRANDO..." : "LOGIN"}
           </button>
 
@@ -133,8 +158,11 @@ export default function LoginPage() {
         </form>
 
         <div className={styles.divider}>OU</div>
+
         <LoginBtn />
       </div>
     </div>
-  );
+  </div>
+);
 }
+
