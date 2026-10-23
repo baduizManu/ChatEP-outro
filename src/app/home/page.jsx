@@ -220,9 +220,9 @@ export default function Home() {
             segurança na construção de frases.
           </p>
 
-          <button className={styles.practiceBtn}>
-            Praticar <span>→</span>
-          </button>
+          <Link href="/grammar" className={styles.practiceBtn}>
+            Praticar <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <div
