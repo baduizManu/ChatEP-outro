@@ -1,20 +1,20 @@
 .page {
   min-height: 100vh;
-  background-color: #19135F; /* azul do TCC */
+  background-color: #19135f;
   font-family: "Karla", sans-serif;
   color: white;
-  overflow-x: auto; /* permite rolagem lateral */
+  overflow-x: auto;
 }
-.main h1, 
-.main h2, 
-.section h1, 
+.main h1,
+.main h2,
+.section h1,
 .section h2 {
   font-size: 38px;
   line-height: 1.2;
   font-weight: bold;
 }
 
-.main p, 
+.main p,
 .section p {
   font-size: 22px;
   line-height: 1.5;
@@ -25,14 +25,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #19135F;
+  background-color: #19135f;
   padding: 1rem 2rem;
 }
 
-.logo h1 {
-  font-size: 1.5rem;
-  font-weight: bold;
-  margin: 0;
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo a {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 170px;
+  height: auto;
+  display: block;
 }
 
 .nav {
@@ -55,34 +65,44 @@
   gap: 1rem;
 }
 
-.login {
+.login,
+.logout {
   background: transparent;
-  border: 1px solid white;
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.6rem;
   cursor: pointer;
-  border: none;
   font-size: 1rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.login:hover {
-  background: rgba(255, 255, 255, 0.1);
+.login:hover,
+.logout:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
 }
 
 .signup {
-  background: #ec0808; /* vermelho do TCC */
-  border: none;
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
+  background-color: #c8102e;
+  border: 1px solid #c8102e;
+  color: #ffffff;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.6rem;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 1rem;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .signup:hover {
-  background: #ff0000; /* vermelho mais escuro no hover */
+  background-color: #a80d27;
+  border-color: #a80d27;
 }
 
 /* MAIN */
@@ -90,8 +110,153 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 3rem 2rem;
+  gap: 3rem;
+  padding: 3.5rem 2rem 4rem;
+}
+
+.heroAccent {
+  display: block;
+  width: 42px;
+  height: 5px;
+  background-color: #c8102e;
+  border-radius: 999px;
+  margin-bottom: 0.8rem;
+}
+
+.main .textLeft h2 {
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.main .textLeft p {
+  max-width: 640px;
+  font-size: 21px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.main .practiceBtn {
+  background-color: #c8102e;
+  border: 1px solid #c8102e;
+}
+
+.main .practiceBtn:hover {
+  background-color: #a80d27;
+  border-color: #a80d27;
+}
+
+.main .imageRight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main .imageRight img {
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  border-radius: 0;
+}
+.sectionAccent {
+  display: block;
+  width: 48px;
+  height: 5px;
+  background-color: #c8102e;
+  border-radius: 999px;
+  margin-bottom: 0.8rem;
+}
+
+.listeningTitle h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #19135f;
+}
+
+.listeningTitle h2 span {
+  color: #c8102e;
+}
+.section .textLeft p {
+  max-width: 650px;
+  margin-top: 1rem;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.section .textLeft .practiceBtn,
+.section .textRight .practiceBtn {
+  margin-top: 1.5rem;
+  background-color: #c8102e;
+  border: 1px solid #c8102e;
+}
+
+.section .textLeft .practiceBtn:hover,
+.section .textRight .practiceBtn:hover {
+  background-color: #a80d27;
+  border-color: #a80d27;
+}
+.section .imageRight img {
+  max-width: 800px;
+}
+.sectionAccentRight {
+  display: block;
+  width: 48px;
+  height: 5px;
+  background-color: #c8102e;
+  border-radius: 999px;
+  margin: 0 0 0.8rem auto;
+}
+
+.speakingTitle h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #19135f;
+}
+
+.speakingTitle h2 span {
+  color: #c8102e;
+}
+.speakingImage img {
+  max-width: 400px;
+}
+.readingTitle h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #19135f;
+}
+
+.readingTitle h2 span {
+  color: #c8102e;
+}
+
+.writingTitle h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #19135f;
+}
+
+.writingTitle h2 span {
+  color: #c8102e;
+}
+.grammarTitle h2 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #19135f;
+}
+
+.grammarTitle h2 span {
+  color: #c8102e;
 }
 
 /* SECTIONS */
@@ -117,7 +282,6 @@
   background-color: #e5e7eb; /* mesma cor do border-bottom */
 }
 
-/* Texto e imagem alternando */
 .textLeft,
 .textRight {
   flex: 1;
@@ -144,11 +308,16 @@
   height: auto;
   border-radius: 0.5rem;
 }
+.section .speakingImage img {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+}
 
-/* BOTÃO "PRATICAR" */
+/* BOTÃO PRATICAR */
 .practiceBtn {
   margin-top: 1rem;
-  background: #ec0808; /* vermelho do TCC */
+  background: #ec0808;
   border: none;
   color: white;
   padding: 0.75rem 1.5rem;
@@ -166,101 +335,145 @@
 }
 
 .practiceBtn:hover {
-  background: #ff0000; /* vermelho mais escuro no hover */
+  background: #ff0000;
 }
 /* FOOTER */
 .footer {
-  background-color: #19135F; /* mesmo azul do header/main */
-  color: white;
-  text-align: center;
-  padding: 2rem 1rem;
-  margin-top: 2rem;
+  background-color: #19135f;
+  color: #ffffff;
+  padding: 4rem 2rem 1.5rem;
+  margin-top: 0;
 }
 
 .footerContent {
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
-}
-
-.footerContent h2 {
-  margin-bottom: 1.5rem;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-.footerSections {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 4rem;
   align-items: flex-start;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap; /* responsivo */
 }
 
-.footerLeft,
-.footerCenter,
-.footerRight {
-  flex: 1;
-  min-width: 150px;
+.footerBrand {
+  max-width: 320px;
 }
 
-.footerLeft {
-  text-align: left;
+.footerLogo {
+  width: 190px;
+  height: auto;
+  display: block;
+  margin-bottom: 1.2rem;
 }
 
-.footerCenter {
+.footerBrand p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.footerColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footerColumn h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.footerColumn a,
+.footerColumn span {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.footerColumn a:hover {
+  color: #ffffff;
+}
+
+.footerBottom {
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   text-align: center;
 }
 
-.footerRight {
-  text-align: right;
-}
-
-.footerSections p {
-  margin: 0.3rem 0;
-}
-
-.footerCopy {
+.footerBottom p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.55);
   font-size: 0.9rem;
-  color: #d1d5db; /* cinza clarinho */
-  margin-top: 1rem;
 }
 
-/* Classe genérica para círculo atrás da imagem */
 .circle {
-  position: relative; /* referência para o círculo */
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .circle::before {
-  content: "";
-  position: absolute;
-  width: 320px;   /* tamanho do círculo */
-  height: 320px;
-  background-color: #E8EAFF;
-  border-radius: 50%;
-  z-index: 1; /* atrás da imagem */
+  display: none;
+}
+
+.grammarCircle::before {
+  display: none;
 }
 
 .circle img {
   position: relative;
-  z-index: 2; /* imagem na frente */
+  z-index: 2;
 }
 
-.greenText {
-  background-color: #E0FF16;
-  display: inline-block;
-  padding: 2px 6px; /* ajusta o espaço dentro do retângulo */
-  line-height: 1.2; /* mantém alinhamento */
-  border-radius: 1rem;
+.grammarCircle img {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  object-fit: contain;
+  clip-path: none;
 }
 
 .googleBtn img {
   width: 20px;
   height: 20px;
 }
+.actions {
+  display: flex;
+  align-items: center; /* 🔥 ESSENCIAL */
+  gap: 1rem;
+}
 
+.userName {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1; /* 🔥 evita “afundar” o texto */
+  margin: 0; /* segurança extra */
+  display: flex; /* garante alinhamento */
+  align-items: center;
+}
+
+.profileBtn {
+  background-color: #c8102e;
+  border: 1px solid #c8102e;
+  color: #ffffff;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.profileBtn:hover {
+  background-color: #a80d27;
+  border-color: #a80d27;
+}
 .googleBtn {
   display: flex;
   align-items: center;
@@ -286,15 +499,13 @@
 
 /* MOBILE */
 @media (max-width: 768px) {
-  /* ... seus estilos anteriores do menu ... */
-
   .circle::before {
-    width: 220px;  /* Reduzido para mobile */
-    height: 220px; /* Reduzido para mobile */
+    width: 220px;
+    height: 220px;
   }
 
   .circle img {
-    max-width: 200px; /* Garante que a imagem caiba dentro do novo círculo */
+    max-width: 200px;
     height: auto;
   }
 
@@ -309,7 +520,7 @@
     align-items: center;
     gap: 1.5rem;
     width: 100%;
-    background-color: #19135F;
+    background-color: #19135f;
     padding: 1.5rem 0;
   }
 
@@ -322,57 +533,54 @@
     flex-wrap: wrap;
   }
 
-  .main, 
+  .main,
   .section {
-    flex-direction: column; /* Empilha imagem e texto */
-    text-align: center;      /* Centraliza o texto para melhor leitura no celular */
-    padding: 2rem 1rem;      /* Reduz o padding para ganhar espaço nas laterais */
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
     gap: 1.5rem;
-    overflow: hidden;        /* Garante que nada escape do container */
+    overflow: hidden;
   }
 
   .textLeft,
   .textRight {
-    text-align: center;      /* Remove o alinhamento esquerda/direita */
-    order: 2;                /* Garante que o texto venha depois da imagem, se desejar */
+    text-align: center;
+    order: 2;
   }
 
   .imageLeft,
   .imageRight {
-    order: 1;                /* Coloca a imagem no topo no mobile */
+    order: 1;
     width: 100%;
   }
 
-  /* Ajuste específico para as imagens não estourarem */
   .section img,
   .main img {
-    max-width: 90%;          /* Dá uma folga nas laterais */
+    max-width: 90%;
     margin: 0 auto;
   }
 
-  /* Ajuste da linha decorativa para não sumir ou quebrar */
   .section::after {
-    width: 80%;              /* Aumenta um pouco a linha no mobile */
+    width: 80%;
   }
   .footerSections {
-    flex-direction: column; /* Empilha as colunas */
-    align-items: center;    /* Centraliza os blocos */
-    gap: 2rem;              /* Espaço entre os blocos empilhados */
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
   }
 
   .footerLeft,
   .footerCenter,
   .footerRight {
-    text-align: center;     /* Centraliza o texto de todos os blocos */
+    text-align: center;
     width: 100%;
   }
 
   .footerContent h2 {
-    font-size: 1.2rem;      /* Reduz um pouco o título no celular */
+    font-size: 1.2rem;
   }
 
   .footer {
-    padding: 3rem 1rem;     /* Aumenta o respiro vertical */
+    padding: 3rem 1rem;
   }
-
 }

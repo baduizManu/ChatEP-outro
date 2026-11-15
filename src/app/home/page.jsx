@@ -148,6 +148,33 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      {/* SECTION 3 - Reading */}
+      <section className={styles.section}>
+        <div className={styles.textLeft}>
+          <div className={styles.readingTitle}>
+            <span className={styles.sectionAccent}></span>
+
+            <h2>
+              Aprimore seu <span>Reading</span>
+            </h2>
+          </div>
+
+          <p>
+            Leia textos adaptados ao seu nível e aprimore seu vocabulário e
+            interpretação de forma prática e guiada.
+          </p>
+
+          <Link href="reading">
+            <button className={styles.practiceBtn}>
+              Praticar <span>→</span>
+            </button>
+          </Link>
+        </div>
+
+        <div className={`${styles.imageRight} ${styles.circle}`}>
+          <img src="/images/Reading_image2.png" alt="Imagem Reading" />
+        </div>
+      </section>
 
       {/* SECTION 4 - Writing */}
       <section className={styles.section}>
@@ -193,9 +220,9 @@ export default function Home() {
             segurança na construção de frases.
           </p>
 
-          <button className={styles.practiceBtn}>
-            Praticar <span>→</span>
-          </button>
+          <Link href="/grammar" className={styles.practiceBtn}>
+            Praticar <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <div
@@ -223,9 +250,28 @@ export default function Home() {
             </p>
           </div>
 
-          <p className={styles.footerCopy}>
-            © 2025-2026 ChatEP. Todos os direitos reservados.
-          </p>
+          <div className={styles.footerColumn}>
+            <h3>Navegação</h3>
+            <Link href="/home">Home</Link>
+            <a href="#sobre">Sobre</a>
+            <a href="#produtos">Produtos</a>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <h3>Contato</h3>
+            <span>codebyromulo@gmail.com</span>
+            <span>+55 94 99207-6332</span>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <h3>Redes</h3>
+            <span>GitHub</span>
+            <span>LinkedIn</span>
+          </div>
+        </div>
+
+        <div className={styles.footerBottom}>
+          <p>© 2025 - 2026 ChatEP. Todos os direitos reservados.</p>
         </div>
       </footer>
       </div>

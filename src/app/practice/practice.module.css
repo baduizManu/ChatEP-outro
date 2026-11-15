@@ -1,105 +1,464 @@
 .practiceContainer {
   min-height: 100vh;
-  background-color: #f3f4f6;
+  background: #f4f6fa;
+  color: #19284b;
+  font-family: "Karla", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.practiceContainer,
+.practiceContainer * {
+  box-sizing: border-box;
+}
+
+.siteHeader {
+  background: #1e1b65;
+  border-bottom: 1px solid #353278;
+}
+
+.headerInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 32px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  padding: 4rem 1rem;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.practiceHeader {
-  text-align: center;
-  margin-bottom: 3rem;
+.heroLogo {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 6px;
 }
 
-.practiceHeader h1 {
-  color: #1e3a8a;
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
+.heroLogo img {
+  display: block;
+  width: 136px;
+  height: auto;
 }
 
-.practiceHeader p {
-  color: #4b5563;
-  font-size: 1.1rem;
+.backHome {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #64628f;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background 180ms ease;
+}
+
+.backHome:hover {
+  background: #353278;
+}
+
+.content {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 36px;
+  padding: 28px 44px;
+  border: 1px solid #353278;
+  border-radius: 24px;
+  background: #1e1b65;
+}
+
+.introText {
+  min-width: 0;
+}
+
+.introVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  object-fit: contain;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #deddf2;
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: #e01a40;
+}
+
+.intro h1 {
+  max-width: 16ch;
+  margin: 16px 0 14px;
+  color: #fff;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.intro h1 span {
+  color: #fff;
+}
+
+.intro p {
+  margin: 0;
+  color: #deddf2;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.skillsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 22px;
+}
+
+.skillsHeader h2 {
+  margin: 0 0 6px;
+  color: #1e1b65;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.skillsHeader p {
+  margin: 0;
+  color: #657086;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.skillsCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #deddeb;
+  border-radius: 100px;
+  background: #eeedf7;
+  color: #474473;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.skillsCount::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c8102e;
 }
 
 .skillsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  max-width: 1100px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skillCard {
+  --accent: #1e1b65;
+  --tint: #f4f3fb;
+  --edge: #d6d5ee;
+  --illustration-bg: #e6e4f5;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 12px 18px 20px;
+  border: 1px solid #e0e4ee;
+  border-radius: 20px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 4px 12px #19284b04;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.listening,
+.reading,
+.grammar {
+  --accent: #1e1b65;
+  --tint: #f4f3fb;
+  --edge: #c9c6e4;
+  --illustration-bg: #e6e4f5;
+}
+
+.speaking,
+.writing {
+  --accent: #c8102e;
+  --tint: #fff4f6;
+  --edge: #edbdc7;
+  --illustration-bg: #f9dfe5;
+}
+
+.cardTop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% + 12px);
+  min-height: 132px;
+  margin: 0 -6px 20px;
+  border-radius: 13px;
+  background: var(--tint);
+}
+
+.cardNumber {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: #73718d;
+  font-size: 0.6875rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.iconBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 110px;
+}
+
+.iconBox svg {
+  display: block;
+  width: 112px;
+  height: 96px;
+}
+
+.cardContent {
+  flex: 1;
   width: 100%;
 }
 
-/* === Cards === */
-.skillCard {
-  border-radius: 16px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  padding: 2rem 1.5rem;
-  text-align: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  background-color: white;
+.skillLabel {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
-.skillCard:hover {
-  transform: scale(1.04);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+.cardContent h3 {
+  margin: 5px 0 10px;
+  color: #1e1b65;
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
 }
 
-.icon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
+.cardContent p {
+  margin: 0;
+  color: #59657a;
+  font-size: 0.9375rem;
+  line-height: 1.65;
 }
 
-.skillCard h2 {
-  color: #1e3a8a;
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.skillCard p {
-  color: #374151;
-  font-size: 0.95rem;
-  margin-bottom: 1.5rem;
-}
-
-/* === Botão === */
 .practiceButton {
-  display: inline-block;
-  background-color: #dc2626;
-  color: white;
-  font-weight: 600;
-  padding: 0.6rem 1.2rem;
-  border-radius: 9999px;
-  text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-weight: 700;
 }
 
-.practiceButton:hover {
-  background-color: #b91c1c;
-  transform: scale(1.05);
+.practiceButton svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 180ms ease;
 }
 
-.practiceButton:focus {
-  outline: 2px solid #1e3a8a;
-  outline-offset: 2px;
+.practiceContainer a:focus-visible {
+  outline: 3px solid #2a63d8;
+  outline-offset: 5px;
 }
 
-/* === Cores individuais === */
-.listening {
-  border-top: 6px solid #1e3a8a;
+.skillCard:focus-visible {
+  border-color: var(--accent);
 }
 
-.speaking {
-  border-top: 6px solid #dc2626;
+.siteHeader a:focus-visible {
+  outline-color: #fff;
 }
 
-.reading {
-  border-top: 6px solid #047857;
+@media (hover: hover) {
+  .skillCard:hover {
+    border-color: var(--edge);
+    box-shadow: 0 12px 26px #19284b0c;
+    transform: translateY(-4px);
+  }
+
+  .skillCard:hover .practiceButton svg {
+    transform: translateX(3px);
+  }
 }
 
-.writing {
-  border-top: 6px solid #ca8a04;
+@media (min-width: 641px) and (max-width: 1199px) {
+  .skillsGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .skillCard {
+    grid-column: span 2;
+    padding: 14px 22px 22px;
+  }
+
+  .skillCard:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .cardContent p {
+    max-width: 32ch;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 899px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+    gap: 20px;
+    padding: 28px;
+  }
+
+  .skillCard {
+    padding: 10px 14px 18px;
+  }
+
+  .cardContent h3 {
+    font-size: 1.375rem;
+  }
+
+  .practiceButton {
+    gap: 6px;
+    padding: 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .headerInner {
+    padding: 16px 20px;
+    gap: 16px;
+  }
+
+  .heroLogo img {
+    width: 112px;
+  }
+
+  .backHome {
+    padding: 8px 10px;
+    font-size: 0.8125rem;
+  }
+
+  .content {
+    padding: 24px 20px 40px;
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+    padding: 28px 24px 16px;
+    border-radius: 20px;
+  }
+
+  .intro h1 {
+    font-size: 2rem;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+  }
+
+  .intro p {
+    font-size: 1rem;
+  }
+
+  .heroImage {
+    max-width: 250px;
+  }
+
+  .skillsHeader {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .skillsHeader h2 {
+    font-size: 1.375rem;
+  }
+
+  .skillsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .skillCard {
+    padding: 12px 22px 22px;
+  }
+
+  .cardTop {
+    min-height: 116px;
+    margin-bottom: 18px;
+  }
+
+  .practiceButton {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practiceContainer *,
+  .practiceContainer *::before,
+  .practiceContainer *::after {
+    transition: none;
+  }
+
+  .skillCard:hover,
+  .skillCard:hover .practiceButton svg {
+    transform: none;
+  }
 }
